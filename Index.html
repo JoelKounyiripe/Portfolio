@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joel Kounyiripe — Portfolio</title>
+  <meta name="description" content="Portfolio of Joel Agah Kounyiripe — Computer Science & Math/Physics student. Projects, research, resume, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #11161d;
+      --muted: #8aa0b8;
+      --text: #e6edf3;
+      --accent: #7c9eff;
+      --accent-2: #58d8a3;
+      --border: #1d2632;
+      --ring: rgba(124,158,255,0.35);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    [data-theme="light"]{
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --muted: #5b6b7c;
+      --text: #0b1220;
+      --accent: #385cff;
+      --accent-2: #0faa73;
+      --border: #e6e9ef;
+      --ring: rgba(56,92,255,0.25);
+      --shadow: 0 10px 24px rgba(10, 20, 50, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header.site { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(180%) blur(10px); background: color-mix(in oklab, var(--bg) 85%, transparent); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 0 6px var(--ring); }
+    .nav a { padding: 10px 12px; border-radius: 10px; }
+    .nav a:hover { background: var(--card); text-decoration: none; }
+    .nav-right { display:flex; align-items:center; gap: 10px; }
+    .theme-toggle { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 12px; padding: 8px 12px; cursor: pointer; box-shadow: var(--shadow); }
+    .theme-toggle:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+    /* Hero */
+    .hero { display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; padding: 40px 0 20px; }
+    .hero-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
+    .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 0 0 12px; }
+    .hero p.lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 16px; }
+    .hero .tags { display:flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .chip { border: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in oklab, var(--card) 92%, transparent), color-mix(in oklab, var(--card) 100%, transparent)); padding: 8px 12px; border-radius: 999px; font-size: 0.9rem; }
+    .kpis { display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; text-align: center; }
+    .kpi .v { font-size: 1.2rem; font-weight: 700; }
+    .kpi .l { color: var(--muted); font-size: .85rem; }
+    .hero-cta { display:flex; gap: 12px; margin-top: 18px; }
+    .btn { display:inline-flex; align-items:center; gap:10px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; box-shadow: var(--shadow); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; border: 0; }
+
+    /* Sections */
+    section { padding: 28px 0; }
+    .section-title { display:flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .section-title h2 { margin: 0; font-size: clamp(22px, 3.4vw, 30px); }
+    .section-title p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* Projects */
+    .toolbar { display:flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .input { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 12px; min-width: 260px; }
+    .filters { display:flex; gap: 8px; flex-wrap: wrap; }
+    .pill { border: 1px solid var(--border); background: var(--card); padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+    .pill.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; border: 0; }
+
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: clip; box-shadow: var(--shadow); display:flex; flex-direction: column; }
+    .thumb { height: 140px; background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 20%, transparent), color-mix(in oklab, var(--accent-2) 20%, transparent)); display:flex; align-items:end; justify-content: flex-start; padding: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.9); font-weight: 600; }
+    .card-body { padding: 14px; display:flex; flex-direction: column; gap: 10px; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .tags-row { display:flex; flex-wrap: wrap; gap: 6px; }
+    .tag { border: 1px dashed var(--border); padding: 4px 8px; border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+    .card-actions { margin-top: auto; display:flex; gap: 10px; }
+
+    /* Research */
+    .timeline { border-left: 2px dashed var(--border); padding-left: 16px; margin-left: 8px; display:grid; gap: 14px; }
+    .tl-item { position: relative; }
+    .tl-item::before { content:""; position:absolute; left:-10px; top:6px; width:10px; height:10px; border-radius:50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 0 6px var(--ring); }
+
+    /* Resume */
+    .resume { display:grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    .resume .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+
+    /* Contact */
+    form { display:grid; gap: 10px; }
+    input, textarea { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 12px; }
+    textarea { min-height: 120px; resize: vertical; }
+
+    footer { border-top: 1px solid var(--border); color: var(--muted); padding: 24px 0; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .resume { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="container nav">
+      <div class="brand"><span class="dot" aria-hidden="true"></span> <span>Joel Kounyiripe</span></div>
+      <nav class="nav-right">
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <h1>Computer Science × Math/Physics student
+          <br/>building elegant simulations & tools</h1>
+        <p class="lead">I design clean, fast, and insightful software — from gravity and quantum visualizers to an EMA trading bot. I love clear interfaces, reproducible code, and turning complex ideas into intuitive demos.</p>
+        <div class="tags">
+          <span class="chip">Python • NumPy • Matplotlib</span>
+          <span class="chip">HTML • CSS • JavaScript</span>
+          <span class="chip">Qiskit • Linear Algebra</span>
+          <span class="chip">Data Viz • UI/UX</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn primary" href="#projects">See Projects</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="v">4+ major</div><div class="l">portfolio builds</div></div>
+          <div class="kpi"><div class="v">3 research</div><div class="l">areas explored</div></div>
+          <div class="kpi"><div class="v">100% focus</div><div class="l">on clarity & rigor</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin:0 0 8px">About</h3>
+        <p>Grambling State University — B.S. Computer Science & Math/Physics (’28). Interested in quantum computing, scientific visualization, and practical tools that feel great to use.</p>
+        <p class="meta">Currently: polishing a <em>Gravity Simulator</em>, building a <em>Quantum Simulator</em> (Bloch sphere + entanglement demos), and documenting an <em>EMA Crossover Bot</em>.</p>
+        <div class="tags">
+          <span class="tag">Seeking 2026 internships</span>
+          <span class="tag">Open to research</span>
+          <span class="tag">Louisiana, USA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-title">
+        <h2>Projects</h2>
+        <p>Filter by area or search by keyword.</p>
+      </div>
+      <div class="toolbar">
+        <input id="search" class="input" type="search" placeholder="Search projects (e.g., quantum, viz, trading)">
+        <div class="filters" id="filters">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="simulation">Simulation</button>
+          <button class="pill" data-filter="quantum">Quantum</button>
+          <button class="pill" data-filter="trading">Trading</button>
+          <button class="pill" data-filter="visualization">Visualization</button>
+        </div>
+      </div>
+
+      <div class="grid" id="projectGrid">
+        <!-- Cards populate from JS below -->
+      </div>
+    </section>
+
+    <!-- Research / Experience -->
+    <section id="research">
+      <div class="section-title">
+        <h2>Research & Experience</h2>
+        <p>Hands-on work and learning highlights.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <h3>Nanoparticles Research (U/G)</h3>
+          <div class="meta">Materials lab — hardness measurement & laser sintering</div>
+          <p>Supported experiments measuring material properties; analyzed results, documented procedures, and learned lab safety + data rigor.</p>
+        </div>
+        <div class="tl-item">
+          <h3>Gravity Simulator (Ongoing)</h3>
+          <div class="meta">Python, NumPy, PyOpenGL</div>
+          <p>Built N-body integrator with adjustable timesteps and presets (disk galaxy, binary). Focus on numerical stability and clear visual output.</p>
+        </div>
+        <div class="tl-item">
+          <h3>Quantum Simulator (Ongoing)</h3>
+          <div class="meta">Qiskit, Linear Algebra, Matplotlib</div>
+          <p>Educational demos: Bell state, GHZ, Grover, QFT, noise models. Adds Bloch sphere visualization and statevector intuition.</p>
+        </div>
+        <div class="tl-item">
+          <h3>EMA Crossover Trading Bot</h3>
+          <div class="meta">pandas, NumPy, yfinance, matplotlib</div>
+          <p>Resamples minute data to 3‑min bars; risk‑aware sizing; partial take‑profit and breakeven moves; JSON performance reports and equity curves.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume -->
+    <section id="resume">
+      <div class="section-title">
+        <h2>Resume</h2>
+        <p>One‑page PDF — updated regularly.</p>
+      </div>
+      <div class="resume">
+        <div class="panel">
+          <h3 style="margin-top:0">Highlights</h3>
+          <ul>
+            <li>Double major: Computer Science & Math/Physics (GSU ’28).</li>
+            <li>Projects: Gravity Simulator, Quantum Simulator, EMA Trading Bot.</li>
+            <li>Skills: Python, NumPy, JS, UI/UX, scientific communication.</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn primary" href="#" id="downloadResume">Download PDF</a>
+            <a class="btn" href="#contact">Request Full CV</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">How I work</h3>
+          <p>Clarity first: I write small, testable modules and ship clean UIs. I document trade‑offs and show results with visuals and brief READMEs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Get in touch</h2>
+        <p>I read every message. Let’s build something useful.</p>
+      </div>
+      <form id="contactForm" novalidate>
+        <input id="name" name="name" placeholder="Your name" required />
+        <input id="email" name="email" placeholder="Email" type="email" required />
+        <textarea id="message" name="message" placeholder="Tell me about the project" required></textarea>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn primary" type="submit">Send</button>
+          <span id="formMsg" class="meta"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Future Demos (Option 2 hook) -->
+    <section id="demo-lab">
+      <div class="section-title">
+        <h2>Demo Lab (coming soon)</h2>
+        <p>Space reserved for interactive physics & quantum demos embedded directly in this site.</p>
+      </div>
+      <div class="panel" style="background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px;">
+        <p class="meta">We’ll drop in a canvas‑based gravity orbit toy and a Bloch sphere sketch here — no backend, pure JS.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span>© <span id="year"></span> Joel A. Kounyiripe</span>
+        <div style="display:flex; gap:12px;">
+          <a href="#" aria-label="GitHub">GitHub</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          <a href="#contact" aria-label="Email">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Theme toggle with localStorage ----------
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      if (savedTheme === 'light') document.body.setAttribute('data-theme', 'light');
+    } else {
+      // Prefer dark by default
+      document.body.setAttribute('data-theme', 'dark');
+    }
+    function setIcon(){
+      const isLight = document.body.getAttribute('data-theme') === 'light';
+      themeBtn.textContent = isLight ? '🌞' : '🌙';
+    }
+    setIcon();
+    themeBtn.addEventListener('click', () => {
+      const isLight = document.body.getAttribute('data-theme') === 'light';
+      document.body.setAttribute('data-theme', isLight ? 'dark' : 'light');
+      localStorage.setItem('theme', isLight ? 'dark' : 'light');
+      setIcon();
+    });
+
+    // ---------- Projects data + filtering/search ----------
+    const projects = [
+      {
+        title: 'Gravity Simulator',
+        area: ['simulation','visualization'],
+        blurb: 'N-body integrator with disk galaxy preset and stable orbits.',
+        tech: ['Python','NumPy','OpenGL'],
+        links: { readme: '#', demo: '#', code: '#' }
+      },
+      {
+        title: 'Quantum Simulator',
+        area: ['quantum','visualization'],
+        blurb: 'Bell, GHZ, Grover, QFT, plus Bloch sphere visualization.',
+        tech: ['Qiskit','NumPy','Matplotlib'],
+        links: { readme: '#', demo: '#', code: '#' }
+      },
+      {
+        title: 'EMA Crossover Bot',
+        area: ['trading','visualization'],
+        blurb: '3‑min bars, margin‑aware sizing, partial TP, equity curves.',
+        tech: ['Python','pandas','yfinance'],
+        links: { readme: '#', demo: '#', code: '#' }
+      },
+      {
+        title: 'Research Notes (Nanoparticles)',
+        area: ['visualization'],
+        blurb: 'Hardness measurement/laser sintering writeups and plots.',
+        tech: ['Python','Matplotlib'],
+        links: { readme: '#', demo: '#', code: '#' }
+      },
+    ];
+
+    const grid = document.getElementById('projectGrid');
+    const search = document.getElementById('search');
+    const filters = document.getElementById('filters');
+    let activeFilter = 'all';
+
+    function renderCards(){
+      const q = search.value.trim().toLowerCase();
+      grid.innerHTML = '';
+      projects
+        .filter(p => activeFilter === 'all' || p.area.includes(activeFilter))
+        .filter(p => !q || (p.title + ' ' + p.blurb + ' ' + p.tech.join(' ')).toLowerCase().includes(q))
+        .forEach(p => grid.insertAdjacentHTML('beforeend', cardHTML(p)));
+    }
+
+    function cardHTML(p){
+      const tags = p.tech.map(t => `<span class="tag">${t}</span>`).join('');
+      const area = p.area.join(' • ');
+      return `
+        <article class="card" data-area="${p.area.join(' ')}">
+          <div class="thumb">${area}</div>
+          <div class="card-body">
+            <h3>${p.title}</h3>
+            <p class="meta">${p.blurb}</p>
+            <div class="tags-row">${tags}</div>
+            <div class="card-actions">
+              <a class="btn" href="${p.links.readme}">README</a>
+              <a class="btn" href="${p.links.demo}">Demo</a>
+              <a class="btn" href="${p.links.code}">Code</a>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    filters.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if(!btn) return;
+      filters.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderCards();
+    });
+
+    search.addEventListener('input', renderCards);
+
+    renderCards();
+
+    // ---------- Resume download placeholder ----------
+    document.getElementById('downloadResume').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Hook up your resume.pdf by replacing the link href with your file path.');
+    });
+
+    // ---------- Contact form (client-only) ----------
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        formMsg.textContent = 'Please complete all fields.';
+        formMsg.style.color = 'tomato';
+        return;
+      }
+      const mailto = `mailto:youremail@example.com?subject=Portfolio%20Contact%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\n(' + email + ')')}`;
+      window.location.href = mailto;
+      formMsg.textContent = 'Opening your email client…';
+      formMsg.style.color = 'var(--muted)';
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
